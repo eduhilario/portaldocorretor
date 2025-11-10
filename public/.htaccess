@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# Redireciona tudo que NÃO for um arquivo ou diretório existente
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Para o index.php, passando a URL como um parâmetro 'url'
+RewriteRule ^(.*)$ index.php?url=$1 [L,QSA]
